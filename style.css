@@ -1,0 +1,225 @@
+*{
+    box-sizing: border-box;
+}
+
+:root {
+    --beige: #FAE6DB;
+    --tomato: #FB543F;
+    --tomato-border: #C53B29;
+    --aqua: #32AC94;
+    --yellow: #FFDB34;
+    --vanilla: #DFD5A2;
+    --gray: #999999;
+    --dark: #333728;
+
+}
+
+.body-large{
+    font-family: Mali;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.body-medium {
+    color: #000;
+    font-family: 'Mali', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+
+}
+
+.body-regular {
+    font-family: 'Mali', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.material-icons {
+    color: var(--dark);
+    font-size: 24px;
+}
+
+.logo {
+    width: 22px;
+}
+
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+}
+
+body {
+    display: flex;
+    flex-direction: row;
+}
+
+
+#side-bar {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--beige);
+    width: 300px;
+    gap: 16px;
+    padding: 16px;
+}
+
+#header {
+    display: inline-flex;
+    width: 100%;
+    padding: 5px 0px;
+    align-items: center;
+}
+
+#header .branding{
+    flex: 1;
+}
+
+#header .dock {
+    margin-left: auto;
+}
+
+
+#new-candies{
+    display: flex;
+    
+    height: 50px;
+    width: 100%;
+    padding: 9px 20px;
+    border-radius: 40px;
+    background-color: var(--tomato);
+    color: white;
+    border: 1px solid var(--tomato-border);
+
+    align-items: center;
+    justify-content: center;
+}
+
+#candy-history {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+
+/* hide no history when there is history */
+.history-item:not(:empty) + #no-history {
+    display: none;
+}
+
+#no-history{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--tomato);
+    gap: 10px;
+
+    flex: 1;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+#main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: url(./resources/tile.svg) center center repeat;
+    background-size: 10% 10% 10% 10%;
+    flex-grow: 1;
+
+    gap: 22px;
+
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+
+#gallery {
+    display: flex;
+    width: 65%;
+    height: 60%;
+    background-color: white;
+    flex-shrink: 0;
+
+    border-radius: 20px;
+    border: 1px solid #DDD;
+    box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.30);
+
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 50px;
+}
+
+#upload-button {
+    display: inline-flex;
+    height: 66px;
+    padding: 10px 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    aspect-ratio: 83/33;
+    color: #fff;
+
+
+    border-radius: 20px;
+    border: 1px solid #C53B29;
+    background: var(--Tomato, #FB543F);
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.30);
+}
+
+#upload-area {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%23FFDB34FF' stroke-width='10' stroke-dasharray='30' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+border-radius: 20px;
+    color: var(--gray);
+}
+
+#upload-instructions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+#browse-image-button {
+    display: flex;
+    padding: 10px 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 30px;
+    background: var(--vanilla);
+    color: white;
+}
+
+
+/* Make sidebar disappear on small screens */
+@media (max-width: 768px) {
+    #side-bar {
+        display: none;
+    }
+}
+
+/* For testing purposes */
+#side-bar {
+    display: none;
+}
